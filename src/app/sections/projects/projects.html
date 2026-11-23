@@ -11,7 +11,7 @@
                 <img class="margin-m" [src]="project.img" [alt]="project.name" width="100%">
                 <h3 class="margin-s">{{ project.name }}</h3>
                 <p class="margin-m">{{ project.description }}</p>
-                <button class="btn btn-black btn-shadow right">Project details</button>
+                <button class="btn btn-black btn-shadow right" [routerLink]="['project-details']">Project details</button>
             </article>
         }
     </div>

@@ -57,26 +57,118 @@
 .pull-to-peel {
     grid-column: span 2;
     grid-row: span 4;
-    background-image: url("/Design material/03_Stickers/01_Skills - Peel off/Color option 2/A.png");
-    background-repeat: no-repeat;
-    background-size: contain;
+
+    min-height: 250px;
+
+    position: relative;
     transform: rotate(10deg);
-    
+
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    img {
-        padding-right: vars.$spacing-s;
+    cursor: pointer;
+
+    .sticker-base {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        z-index: 0;
     }
 
+    .future-tech {
+        position: absolute;
+        z-index: 1;
+        width: 100%;
+        text-align: center;
+        padding: 0 12px;
+
+        h3 {
+            font-size: vars.$font-xl;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+    }
+
+    .future-tech-icons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .future-tech-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+
+        img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            padding: 0;
+        }
+
+        span {
+            font-size: vars.$font-lg;
+        }
+    }
+
+    .sticker-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .sticker-front {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        transition: opacity 500ms ease-in-out;
+
+        &.fading {
+            opacity: 0;
+        }
+
+        .sticker-layer {
+            z-index: 3;
+        }
+    }
+
+    .sticker-layer {
+        z-index: 2;
+        transition: opacity 500ms ease-in-out;
+
+        &.fading {
+            opacity: 0;
+        }
+    }
+
+    .peel-arrow {
+        position: absolute;
+        z-index: 4;
+        top: 22%;
+        left: 42%;
+        width: 25%;
+        padding: 0;
+    }
 
     p {
-    font-family: fonts.$font-secondary;
-    font-size: vars.$font-4xl;
-    text-align: center;
-    padding: 8px 32px;
-    line-height: 1;
+        position: absolute;
+        z-index: 4;
+        top: 43%;
+        left: 10%;
+        width: 80%;
+
+        font-family: fonts.$font-secondary;
+        font-size: vars.$font-4xl;
+        text-align: center;
+        padding: 8px 32px;
+        line-height: 1;
     }
 }

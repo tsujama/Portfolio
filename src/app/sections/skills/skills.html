@@ -18,9 +18,40 @@
                 <span>{{ tech.name }}</span>
             </div>
             }
-            <div class="pull-to-peel">
-                <img src="\Design material\03_Stickers\Arrow.png" width="25%">
-                <p>Pull to peel</p>
+            <div class="pull-to-peel" (click)="peelSticker()">
+
+                <img class="sticker-base" [src]="stickers[2]" alt="Skill sticker">
+
+                <div class="future-tech">
+                    <h3>Also, I'm interested<br>in diving into:</h3>
+
+                    <div class="future-tech-icons">
+                        <div class="future-tech-item">
+                            <img src="/assets/icons/React.png" alt="React">
+                            <span>React</span>
+                        </div>
+
+                        <div class="future-tech-item">
+                            <img src="/assets/icons/Vue.js.png" alt="Vue.js">
+                            <span>Vue.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                @if (currentSticker() <= 1) { <img class="sticker-layer"
+                    [class.fading]="currentSticker() === 1 && isFading()" [src]="stickers[1]" alt="Skill sticker">
+                    }
+
+                    @if (currentSticker() === 0) {
+                    <div class="sticker-front" [class.fading]="isFading()">
+                        <img class="sticker-layer" [src]="stickers[0]" alt="Skill sticker">
+
+                        <img class="peel-arrow" src="/Design material/03_Stickers/Arrow.png" width="25%">
+
+                        <p>Pull to peel</p>
+                    </div>
+                    }
+
             </div>
         </div>
     </div>
