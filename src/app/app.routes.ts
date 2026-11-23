@@ -13,7 +13,7 @@ export const routes: Routes = [
         component: LegalNotice
     },
     {
-        path: "project-details",
+        path: "project-details/:name",
         component: ProjectDetails
     }
 ];
