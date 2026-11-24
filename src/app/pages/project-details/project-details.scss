@@ -1,0 +1,71 @@
+@use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as vars;
+
+.page-wrapper {
+    min-height: 100vh;
+    background-color: #1D1D1D;
+    background-image: url("/Design material/01_Background/Design Size Relation@3x/Note book paper.png");
+    background-size: 200% auto;
+    background-repeat: no-repeat;
+}
+
+.shadow {
+   background: linear-gradient(180deg,rgba(0, 0, 0, 0.86) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.project-detail {
+    padding: vars.$spacing-m;
+}
+
+h3 {
+    margin-bottom: vars.$spacing-s;
+}
+
+.heading-underline {
+    position: relative;
+    display: block;
+    width: fit-content;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+
+        width: 100%;
+        height: 12px;
+
+        background-image: url('/Design material/00_Hand-drawn lines/01_About me/Color option 2.png');
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        background-position: center;
+    }
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+    color: white;
+}
+
+.disabled {
+    color: grey;
+    opacity: 50%;
+    cursor: default;
+}
+
+.button-wrapper {
+    display: flex;
+    justify-content: space-between;
+}
+
+.back,
+.next {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.next {
+    justify-content: flex-end;
+}

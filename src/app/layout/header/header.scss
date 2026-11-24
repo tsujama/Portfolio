@@ -2,22 +2,25 @@
 @use '../../styles/variables' as *;
 
 :host {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 100;
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 100;
 }
 
 .header {
   padding: 20px;
   color: $text-white;
+  position: relative;
+  z-index: 2;
 }
 
 .header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 2;
 }
 
 .logo {
@@ -66,12 +69,12 @@
 // Menu
 
 .menu-content {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 75vh;
-  z-index: -1;
+  z-index: 1;
 
   display: flex;
   flex-direction: column;

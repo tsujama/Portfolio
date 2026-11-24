@@ -1,28 +1,29 @@
-<section id="hero" class="hero">
-    <div class="content-wrapper section-padding flex flex-column gap-l">
-        <div>
-            <button class="btn btn-white">Hello world</button>
-        </div>
-        <div class="middle">
-            <h1 class="title">Frontend</h1>
-            <h1 class="title">DEVELOPER</h1>
-        </div>
-        <div class="right">
-                <a
-                    href="#contact"
-                    class="btn btn-white btn-shadow"
-                    [class.clicked]="isClicked"
+<main class="page-wrapper">
+    <app-header></app-header>
+
+    <section id="hero" class="hero">
+        <div class="content-wrapper section-padding flex flex-column gap-l">
+            <div>
+                <button class="btn btn-white">Hello world</button>
+            </div>
+            <div class="middle">
+                <h1 class="title">Frontend</h1>
+                <h1 class="title">DEVELOPER</h1>
+            </div>
+            <div class="right">
+                <a href="#contact" class="btn btn-white btn-shadow" [class.clicked]="isClicked"
                     (click)="isClicked = true">
                     Get in Touch
                 </a>
-        </div>
-        <div class="img-wrapper middle">
-            <div class="flex-center">
-                <img src="/assets/img/Michelle.webp" width="100%" alt="Michelle">
             </div>
-            <div class="flex-center">
-                <p>Michelle :)</p>
+            <div class="img-wrapper middle">
+                <div class="flex-center">
+                    <img src="/assets/img/Michelle.webp" width="100%" alt="Michelle">
+                </div>
+                <div class="flex-center">
+                    <p>Michelle :)</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+</main>

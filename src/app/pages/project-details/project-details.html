@@ -1,1 +1,69 @@
-<p>project-details works!</p>
+<main class="page-wrapper">
+    <div class="shadow">
+        <app-header></app-header>
+    </div>
+    <section class="project-detail">
+        <div class="margin-l">
+            <h1 class="heading-underline">{{ detail().name }}</h1>
+        </div>
+        <div class="margin-l">
+            <h3>Description</h3>
+            <p>{{ detail().description }}</p>
+        </div>
+        <div class="margin-l">
+            <h3>Implementation Details</h3>
+            <p>{{ detail().details }}</p>
+        </div>
+        <div class="flex gap-s margin-l">
+            <h3>Duration:</h3>
+            <p>{{ detail().duration }}</p>
+        </div>
+        <div class="flex gap-l margin-l">
+            @for (technologie of detail().technologies; track $index) {
+            <p>{{ detail().technologies[$index]}}</p>
+            }
+        </div>
+        <div class="margin-l">
+            <img [src]="detail().img" width="100%">
+        </div>
+        <div class="flex-end gap-l margin-xl">
+            <a href="{{ detail().github }}" class="btn btn-white btn-shadow">
+                Github
+            </a>
+            <a href="{{ detail().test }}" class="btn btn-white btn-shadow">
+                Live Test
+            </a>
+        </div>
+        <div class="button-wrapper text-white margin-m">
+
+            @if (currentIndex() > 0) {
+            <a class="back" [routerLink]="['/project-details', projectService.projectList()[currentIndex() - 1].name]">
+                <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Breadcrumb arrow 2.png"
+                    width="17%">
+                Go Back
+            </a>
+            } @else {
+            <span class="back disabled">
+                <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Breadcrumb arrow 2.png"
+                    width="17%">
+                Go Back
+            </span>
+            }
+
+            @if (currentIndex() < projectService.projectList().length - 1) { <a class="next"
+                [routerLink]="['/project-details', projectService.projectList()[currentIndex() + 1].name]">
+                Next Project
+                <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Next project arrow 2.png"
+                    width="15%">
+                </a>
+                } @else {
+                <span class="next disabled">
+                    Next Project
+                    <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Next project arrow 2.png"
+                        width="15%">
+                </span>
+                }
+
+        </div>
+    </section>
+</main>

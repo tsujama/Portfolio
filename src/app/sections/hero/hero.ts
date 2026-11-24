@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { Header } from '../../layout/header/header';
 
 @Component({
-  imports: [],
+  imports: [Header],
   selector: 'app-hero',
   styleUrl: './hero.scss',
   templateUrl: './hero.html',
