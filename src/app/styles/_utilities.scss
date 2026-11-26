@@ -34,16 +34,8 @@
     gap: vars.$spacing-s;
 }
 
-.gap-m {
-    gap: vars.$spacing-m;
-}
-
 .gap-l {
     gap: vars.$spacing-l;
-}
-
-.gap-xl {
-    gap: vars.$spacing-xl;
 }
 
 // general spacing 
@@ -66,10 +58,6 @@
 
 // Item positioning
 
-.left {
-    align-self: flex-start;
-}
-
 .middle {
     align-self: center;
 }
@@ -84,12 +72,30 @@
     padding: vars.$spacing-2xl vars.$spacing-m;
 }
 
+// Content keeps a max width and stays centered on large screens,
+// while the background still covers the full width
+.content-wrapper {
+    width: 100%;
+    max-width: vars.$content-width;
+    margin-inline: auto;
+}
+
+@media (min-width: vars.$breakpoint-desktop) {
+    .content-wrapper {
+        max-width: vars.$content-width-desktop;
+    }
+}
+
 // Typography
 
 .heading-h2 {
     font-size: vars.$font-4xl;
     margin-bottom: vars.$spacing-l;
     width: fit-content;
+
+    @media (min-width: vars.$breakpoint-desktop) {
+        font-size: vars.$font-6xl;
+    }
 }
 
 // colors 

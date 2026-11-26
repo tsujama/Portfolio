@@ -23,13 +23,6 @@
   z-index: 2;
 }
 
-.logo {
-  color: $text-white;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.4rem;
-}
-
 // Burger Menu
 
 .menu-toggle {
@@ -82,7 +75,7 @@
   justify-content: center;
   gap: 35px;
 
-  background-image: url("/Design material/01_Background/Design Size Relation@3x/01_Hero.webp");
+  background-image: url("assets/img/design/bg-hero.webp");
   background-size: cover;
   background-position: center;
 
@@ -123,11 +116,11 @@
     color: $text-white;
   }
 
-  &:has(input:not(:checked)) .language-de {
+  &:has(input:not(:checked)) .language-en {
     color: $color-tertiary;
   }
 
-  &:has(input:checked) .language-en {
+  &:has(input:checked) .language-de {
     color: $color-tertiary;
   }
 }
@@ -158,7 +151,7 @@
       width: 20px;
       height: 20px;
       left: 3px;
-      bottom: 3px;
+      bottom: 2px;
       background: $color-secondary;
       border: 1px solid $text-white;
       border-radius: 50%;
@@ -185,8 +178,77 @@
     height: 40px;
     border: 1px solid $text-white;
     border-radius: 50%;
-    color: $text-white;
-    text-decoration: none;
-    font-weight: 600;
+  }
+
+  img {
+    width: 20px;
+  }
+}
+
+@media (min-width: $breakpoint-desktop) {
+  .header {
+    display: flex;
+    align-items: center;
+    max-width: $content-width-desktop;
+    margin: 0 auto;
+    padding: 24px $spacing-l;
+  }
+
+  .menu-toggle,
+  .social-links {
+    display: none;
+  }
+
+  .menu-content {
+    position: static;
+    flex: 1;
+    flex-direction: row;
+    height: auto;
+    background: none;
+    transform: none;
+  }
+
+  .navigation {
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-evenly;
+
+    a {
+      position: relative;
+      font-size: $font-lg;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 130px;
+        height: 52px;
+        transform: translate(-50%, -50%);
+        background-repeat: no-repeat;
+        background-size: contain;
+        opacity: 0;
+      }
+
+      &:hover::after {
+        opacity: 1;
+      }
+
+      &:nth-child(1)::after {
+        background-image: url("assets/img/design/line-nav-1.webp");
+      }
+
+      &:nth-child(2)::after {
+        background-image: url("assets/img/design/line-nav-2.webp");
+      }
+
+      &:nth-child(3)::after {
+        background-image: url("assets/img/design/line-nav-4.webp");
+      }
+
+      &:nth-child(4)::after {
+        background-image: url("assets/img/design/line-nav-3.webp");
+      }
+    }
   }
 }

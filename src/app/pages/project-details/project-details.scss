@@ -3,69 +3,183 @@
 
 .page-wrapper {
     min-height: 100vh;
-    background-color: #1D1D1D;
-    background-image: url("/Design material/01_Background/Design Size Relation@3x/Note book paper.png");
-    background-size: 200% auto;
-    background-repeat: no-repeat;
+    background-color: vars.$color-dark;
+    overflow: hidden; // cuts off the part of the paper that sticks out above the page
+    isolation: isolate; // keeps the paper (z-index: -1) in front of the dark background
 }
 
 .shadow {
-   background: linear-gradient(180deg,rgba(0, 0, 0, 0.86) 0%, rgba(255, 255, 255, 0) 100%);
+   background: linear-gradient(180deg, rgba(vars.$text-black, 0.86) 0%, rgba(vars.$text-white, 0) 100%);
 }
 
 .project-detail {
+    position: relative; // reference point for "Go back" on mobile
     padding: vars.$spacing-m;
+}
+
+.project-info {
+    position: relative;
+    padding-bottom: vars.$spacing-2xl; // room for the tear below the technologies
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: -200px; // reaches up behind the header
+        bottom: 0;
+        left: calc(-1 * vars.$spacing-m);
+        right: calc(-1 * vars.$spacing-m);
+        background-image: url("assets/img/design/paper-mobile.webp");
+        background-size: cover;
+        background-position: left bottom; // the tear is always at the bottom
+    }
 }
 
 h3 {
     margin-bottom: vars.$spacing-s;
 }
 
+h1 {
+    font-size: vars.$font-5xl;
+}
+
+.technologies {
+    padding-left: vars.$spacing-l;
+}
+
 .heading-underline {
+    @include mixins.heading-underline('assets/img/design/line-about.webp');
+}
+
+.image-wrapper {
     position: relative;
-    display: block;
-    width: fit-content;
 
-    &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -10px;
+    img {
+        border-radius: vars.$spacing-m;
+    }
 
-        width: 100%;
-        height: 12px;
-
-        background-image: url('/Design material/00_Hand-drawn lines/01_About me/Color option 2.png');
-        background-repeat: no-repeat;
-        background-size: 100% 100%;
-        background-position: center;
+    // Only shown on desktop
+    app-round-sticker {
+        display: none;
     }
 }
 
 a {
     text-decoration: none;
     cursor: pointer;
-    color: white;
-}
-
-.disabled {
-    color: grey;
-    opacity: 50%;
-    cursor: default;
-}
-
-.button-wrapper {
-    display: flex;
-    justify-content: space-between;
+    color: vars.$text-white;
 }
 
 .back,
 .next {
     display: flex;
+    width: fit-content;
     align-items: center;
-    gap: 8px;
+    gap: vars.$spacing-s;
+
+    img {
+        width: 2rem;
+    }
+
+    &:hover {
+        color: vars.$color-tertiary;
+    }
+}
+
+// Mobile: "Go back" bottom left, in the same row as "Next project".
+// Its distance to the bottom = padding of .project-detail + margin-bottom of "Next project".
+.back {
+    position: absolute;
+    left: vars.$spacing-m;
+    bottom: calc(vars.$spacing-m + vars.$spacing-l);
+    margin: 0;
 }
 
 .next {
-    justify-content: flex-end;
+    margin-left: auto;
+    margin-bottom: vars.$spacing-l;
+}
+
+@media (min-width: vars.$breakpoint-desktop) {
+    .page-wrapper {
+        background-image: url("assets/img/design/paper-desktop.webp");
+        background-size: 100% 100%;
+        overflow: visible;
+    }
+
+    .project-info {
+        padding-bottom: 0;
+
+        &::before {
+            display: none;
+        }
+    }
+
+    // The paper (with the tear) stretches over the whole screen,
+    // so the columns are measured in vw (% of the screen width) instead of a max width:
+    // text column = 7.5vw to 43.5vw (on the paper), image column = 52.5vw to 88.5vw (on the dark side)
+    .project-detail {
+        display: grid;
+        grid-template-columns: 36vw 36vw;
+        column-gap: 9vw;
+        align-items: start;
+        align-content: center;
+        max-width: none;
+        min-height: calc(100vh - 80px); // screen height minus header
+        padding: vars.$spacing-l 7.5vw;
+    }
+
+    .back {
+        position: static;
+        grid-column: 1 / -1;
+        margin-bottom: vars.$spacing-l;
+        color: vars.$text-black;
+    }
+
+    .back,
+    .next {
+        font-size: vars.$font-lg;
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 3.8vw, 5rem);
+        margin-bottom: vars.$spacing-l;
+    }
+
+    .project-info {
+        h3 {
+            font-size: clamp(1.25rem, 1.4vw, 1.75rem);
+            margin-bottom: vars.$spacing-s;
+        }
+
+        p {
+            font-size: clamp(1rem, 1.1vw, 1.25rem);
+            line-height: 1.4;
+            text-align: justify;
+        }
+    }
+
+    .project-media .btn {
+        padding: vars.$spacing-s vars.$spacing-l;
+    }
+
+    .next {
+        margin-top: vars.$spacing-m;
+    }
+
+    .project-media {
+        color: vars.$text-white;
+    }
+
+    // Sticker vertically centered on the right edge of the image:
+    // translate(50%, ...) moves it half of its own width to the right, so half of it is on the image
+    .image-wrapper app-round-sticker {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: clamp(130px, 9vw, 180px);
+        transform: translate(50%, -50%);
+    }
 }

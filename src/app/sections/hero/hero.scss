@@ -3,38 +3,118 @@
 @use "../../styles/fonts" as fonts;
 
 .page-wrapper {
-    @include mixins.section-background("/Design material/01_Background/Design Size Relation@3x/01_Hero.webp");
+    @include mixins.section-background("assets/img/design/bg-hero.webp");
+    background-position: center bottom; // keeps the torn edge visible
     color: vars.$text-white;
+}
+
+.hero {
+    position: relative;
 }
 
 .title {
     font-size: vars.$font-6xl;
-}
-
-.btn {
-    text-decoration: none;
-    box-shadow: none;
-
-    a {
-        color: inherit;
-    }
-
-    &.clicked {
-        background-color: vars.$color-secondary;
-        color: vars.$text-white;
-    }
+    white-space: nowrap;
 }
 
 .content-wrapper {
     min-height: calc(100vh - 75px);
-    width: 100%;
+}
+
+.hello-wrapper {
+    position: relative;
+    width: fit-content;
+}
+
+.hello-button {
+    position: relative;
+    pointer-events: none; // only a label, not a real button: no hover effect, no hand cursor
+    width: var(--hello-start, 140px);
+    height: var(--hello-height, 45px);
+    white-space: nowrap;
+    overflow: hidden;
+    animation: expand-button 0.7s ease 1.5s forwards;
+}
+
+.hello-text,
+.intro-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hello-text {
+    animation: hide-text 0.3s ease 1.5s forwards;
+}
+
+.intro-text {
+    opacity: 0;
+    animation: show-intro 0.4s ease 1.9s forwards;
+}
+
+.wave {
+    position: absolute;
+    top: -25px;
+    left: -15px;
+    font-size: 1.8rem;
+    opacity: 0;
+    transform: rotate(-20deg);
+    animation: show-wave 0.3s ease 1.9s forwards;
+    z-index: 2;
+}
+
+@keyframes expand-button {
+    from {
+        width: var(--hello-start, 140px);
+        background-color: vars.$text-white;
+    }
+
+    to {
+        width: var(--hello-end, 260px);
+        background-color: vars.$color-secondary;
+        color: vars.$text-white;
+        border-color: vars.$color-secondary;
+    }
+}
+
+@keyframes hide-text {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes show-intro {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes show-wave {
+    to {
+        opacity: 1;
+    }
 }
 
 .img-wrapper {
     width: 75%;
+    max-width: 360px;
     padding: vars.$spacing-m;
-    background-color: white;
+    background-color: vars.$text-white;
     transform: rotate(7deg);
+
+    // Photo starts black and white and turns colorful,
+    // at the same time as "Hello world" (same delay: 1.5s)
+    img {
+        filter: grayscale(1);
+        animation: add-color 0.7s ease 1.5s forwards;
+    }
+}
+
+@keyframes add-color {
+    to {
+        filter: grayscale(0);
+    }
 }
 
 p {
@@ -42,5 +122,122 @@ p {
     font-weight: 600;
     font-size: vars.$font-3xl;
     margin-top: vars.$spacing-m;
-    color: black;
+    color: vars.$text-black;
+}
+
+// On mobile, the social links are in the burger menu
+.social-links {
+    display: none;
+}
+
+@media (min-width: vars.$breakpoint-desktop) {
+    .page-wrapper {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    // Content is centered vertically; padding-bottom keeps it above the torn edge
+    .hero {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding-bottom: 12vh;
+    }
+
+    .content-wrapper {
+        position: relative;
+        width: max-content;
+        min-height: 0;
+        gap: vars.$spacing-m;
+        padding-top: vars.$spacing-xl; // room for the photo above "Frontend"
+        padding-bottom: 0;
+    }
+
+    // Bigger "Hello world" button (the widths are used by the expand animation)
+    .hello-button {
+        --hello-start: 180px;
+        --hello-end: 330px;
+        --hello-height: 56px;
+        font-size: vars.$font-xl;
+    }
+
+    .wave {
+        font-size: 2.2rem;
+    }
+
+    .right .btn {
+        font-size: vars.$font-xl;
+        padding: vars.$spacing-m vars.$spacing-l;
+    }
+
+    .title {
+        font-size: clamp(8rem, 10vw, 12rem);
+        line-height: 1.05;
+
+        &:last-child {
+            padding-left: 0.8em;
+        }
+    }
+
+    .img-wrapper {
+        position: absolute;
+        top: 0;
+        right: -1.5rem;
+        width: clamp(200px, 16vw, 280px);
+        padding: vars.$spacing-s vars.$spacing-s 0;
+
+        p {
+            font-size: vars.$font-2xl;
+            margin-top: 0;
+        }
+    }
+
+    .social-links {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        position: absolute;
+        left: vars.$spacing-l;
+        bottom: 15vh;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid vars.$text-white;
+            border-radius: 50%;
+        }
+
+        img {
+            width: 20px;
+        }
+    }
+
+    // Hover: only the letter under the mouse swaps its case and turns green
+    .letter {
+        position: relative;
+        display: inline-block;
+
+        // The other case lies invisibly on top
+        &::after {
+            content: attr(data-swap);
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            color: vars.$color-primary;
+            opacity: 0;
+        }
+
+        &:hover {
+            color: transparent;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
 }

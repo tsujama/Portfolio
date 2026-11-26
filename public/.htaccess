@@ -1,0 +1,18 @@
+# Settings for the web server (Apache). This file is copied into the build automatically.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use HTTPS (redirects http:// to https://)
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # If the requested file or folder exists (e.g. an image or contact.php), deliver it normally ...
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # ... otherwise let Angular handle the URL.
+  # Without this, reloading a page like /legal-notice would show a 404 error.
+  RewriteRule ^ index.html [L]
+</IfModule>

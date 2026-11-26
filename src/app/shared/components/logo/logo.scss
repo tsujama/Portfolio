@@ -1,0 +1,20 @@
+@use '../../../styles/variables' as vars;
+
+:host {
+    display: inline-block;
+    width: 3.5rem;
+}
+
+svg {
+    display: block;
+    width: 100%;
+}
+
+// The colors can be changed from outside with --logo-m and --logo-r
+.letter-m {
+    fill: var(--logo-m, #{vars.$color-secondary});
+}
+
+.letter-r {
+    fill: var(--logo-r, #{vars.$color-primary});
+}

@@ -1,9 +1,13 @@
 @use '../../styles/variables' as vars;
 
-// general footer styling
-
 .footer {
+    display: block;
     padding: 0 16px 32px;
+}
+
+// color changing of "R" as soon as background is white
+.text-black app-logo {
+    --logo-r: #{vars.$text-black};
 }
 
 .footer-top {
@@ -23,6 +27,11 @@
         text-align: center;
         text-decoration: none;
         color: inherit;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: vars.$color-tertiary;
+        }
     }
 
     .legal-notice {
@@ -39,5 +48,17 @@
             grid-column: auto;
             justify-self: start;
         }
+    }
+}
+
+@media (min-width: vars.$breakpoint-desktop) {
+    .footer {
+        padding: 0 vars.$spacing-l vars.$spacing-l;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: vars.$spacing-s;
     }
 }

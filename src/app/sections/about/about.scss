@@ -6,37 +6,7 @@
 }
 
 .heading-underline {
-    position: relative;
-    display: block;
-    width: fit-content;
-
-    &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -10px;
-
-        width: 100%;
-        height: 12px;
-
-        background-image: url('/Design material/00_Hand-drawn lines/01_About me/Color option 2.png');
-        background-repeat: no-repeat;
-        background-size: 100% 100%;
-        background-position: center;
-    }
-}
-
-.btn {
-    text-decoration: none;
-
-    a {
-        color: inherit;
-    }
-
-    &.clicked {
-        background-color: vars.$color-secondary;
-        color: vars.$text-white;
-    }
+    @include mixins.heading-underline('assets/img/design/line-about.webp');
 }
 
 .wrapper {
@@ -59,19 +29,69 @@
 }
 
 .ripped-paper-1 {
-    background-image: url("/Design material/02_Ripped Paper/Option 2/Mobile/About me 1.webp");
+    background-image: url("assets/img/design/about-1-mobile.webp");
     transform: rotate(-5deg);
     z-index: 3;
 }
 
 .ripped-paper-2 {
-    background-image: url("/Design material/02_Ripped Paper/Option 2/Mobile/About me 2.webp");
+    background-image: url("assets/img/design/about-2-mobile.webp");
     margin-top: -48px;
     z-index: 2;
 }
 
 .ripped-paper-3 {
-    background-image: url("/Design material/02_Ripped Paper/Option 2/Mobile/About me 3.webp");
+    background-image: url("assets/img/design/about-3-mobile.webp");
     margin-top: -48px;
      transform: rotate(5deg);
+}
+
+@media (min-width: vars.$breakpoint-desktop) {
+    .about {
+        display: flex;
+        align-items: center;
+    }
+
+    .content-wrapper {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: vars.$spacing-xl;
+    }
+
+    .about-text,
+    .wrapper {
+        flex: 1;
+    }
+
+    .wrapper {
+        height: auto;
+    }
+
+    // Strips keep the proportions of the image (1200 x 326), so nothing gets cut off,
+    // and they only overlap a little
+    .ripped-paper-1,
+    .ripped-paper-2,
+    .ripped-paper-3 {
+        height: auto;
+        aspect-ratio: 1200 / 326;
+        background-size: 100% 100%;
+    }
+
+    .ripped-paper-2,
+    .ripped-paper-3 {
+        margin-top: -4%;
+    }
+
+    .ripped-paper-1 {
+        background-image: url("assets/img/design/about-1-desktop.webp");
+    }
+
+    .ripped-paper-2 {
+        background-image: url("assets/img/design/about-2-desktop.webp");
+    }
+
+    .ripped-paper-3 {
+        background-image: url("assets/img/design/about-3-desktop.webp");
+    }
 }

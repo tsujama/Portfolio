@@ -1,48 +1,32 @@
 <section id="about" class="about">
     <div class="content-wrapper section-padding">
-        <div class="flex flex-column">
-            <p class="margin-s">WHO'S MICHELLE?</p>
-            <h2 class="heading-h2 heading-underline">About me</h2>
-            <p class="margin-s">Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt perspiciatis necessitatibus perferendis
-                sint quis inventore obcaecati doloribus adipisci similique sapiente alias nostrum, deleniti, iure itaque
-                nisi?
-                Nostrum ullam possimus officia? Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-                perspiciatis necessitatibus perferendis
-                sint quis inventore obcaecati doloribus adipisci similique sapiente alias nostrum, deleniti, iure itaque
-                nisi?
-                Nostrum ullam possimus officia?
-            </p>
-            <p class="margin-l">
-                Let's collaborate and build something remarkable together!
-            </p>
+        <div class="about-text flex flex-column">
+            <p class="margin-s">{{ language.texts().about.eyebrow }}</p>
+            <h2 class="heading-h2 heading-underline">{{ language.texts().about.title }}</h2>
+            <p class="margin-s">{{ language.texts().about.text }}</p>
+            <p class="margin-l">{{ language.texts().about.collaborate }}</p>
             <div class="right">
                <a
-                    href="#contact"
-                    class="btn btn-black"
+                    routerLink="/" fragment="contact"
+                    class="btn btn-black btn-shadow"
                     [class.clicked]="isClicked"
                     (click)="isClicked = true">
-                    Let's talk
+                    {{ language.texts().about.button }}
                 </a>
             </div>
         </div>
         <div class="wrapper flex-center flex-column">
             <div class="ripped-paper-1 flex-center gap-s">
-                <img class="icon" src="/assets/icons/based.png">
-                <p>
-                    Based in Stuttgart
-                </p>
+                <img class="icon" src="assets/icons/based.png" alt="">
+                <p>{{ language.texts().about.based }}</p>
             </div>
             <div class="ripped-paper-2 flex-center gap-s">
-                <img class="icon" src="/assets/icons/location.png">
-                <p>
-                    Open to relocate
-                </p>
+                <img class="icon" src="assets/icons/location.png" alt="">
+                <p>{{ language.texts().about.relocate }}</p>
             </div>
             <div class="ripped-paper-3 flex-center gap-s">
-                <img class="icon" src="/assets/icons/remote.png">
-                <p>
-                    Open to work remote
-                </p>
+                <img class="icon" src="assets/icons/remote.png" alt="">
+                <p>{{ language.texts().about.remote }}</p>
             </div>
         </div>
     </div>

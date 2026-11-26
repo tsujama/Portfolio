@@ -3,7 +3,7 @@
 @use '../../styles/fonts' as fonts;
 
 .skills {
-    @include mixins.section-background("/Design material/01_Background/Design Size Relation@3x/03_Skills.webp");
+    @include mixins.section-background("assets/img/design/bg-skills.webp");
 }
 
 .circled {
@@ -15,18 +15,20 @@
         content: "";
         position: absolute;
         inset: 0;
-        background-image: url("/Design material/00_Hand-drawn lines/02_Skills/Color option 2.png");
+        background-image: url("assets/img/design/line-skills.webp");
         background-size: contain;
         background-repeat: no-repeat;
         background-position: center;
         transform: scaleX(-1);
         z-index: -1;
+
+        animation: arrow-wipe 4.5s ease-in-out infinite;
     }
 }
 
 .background {
-    @include mixins.div-background("/Design material/02_Ripped Paper/1B.Mobile.png");
-    padding: vars.$spacing-l vars.$spacing-m;
+    @include mixins.div-background("assets/img/design/skills-note-mobile.webp");
+    padding: vars.$spacing-xl vars.$spacing-m;
 }
 
 .tech-grid {
@@ -47,10 +49,15 @@
         width: 60px;
         height: 60px;
         object-fit: contain;
+        transition: scale 0.3s ease;
     }
 
     span {
         text-align: center;
+    }
+
+    &:hover img {
+        scale: 0.85;
     }
 }
 
@@ -83,12 +90,19 @@
         z-index: 1;
         width: 100%;
         text-align: center;
-        padding: 0 12px;
+        padding: 0 15%; // stays inside the round sticker
+        color: vars.$text-black;
+        opacity: 0; // hidden under the sticker until it is peeled off
+        transition: opacity 0.5s ease;
+
+        &.visible {
+            opacity: 1;
+        }
 
         h3 {
-            font-size: vars.$font-xl;
+            font-size: vars.$font-lg;
             line-height: 1.2;
-            margin-bottom: 16px;
+            margin-bottom: vars.$spacing-m;
         }
     }
 
@@ -96,18 +110,18 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 24px;
+        gap: vars.$spacing-l;
     }
 
     .future-tech-item {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
+        gap: vars.$spacing-s;
 
         img {
-            width: 65px;
-            height: 65px;
+            width: 55px;
+            height: 55px;
             object-fit: contain;
             padding: 0;
         }
@@ -166,9 +180,55 @@
         width: 80%;
 
         font-family: fonts.$font-secondary;
-        font-size: vars.$font-4xl;
+        font-size: vars.$font-3xl;
         text-align: center;
-        padding: 8px 32px;
+        padding: vars.$spacing-s vars.$spacing-l;
         line-height: 1;
+    }
+}
+
+@media (min-width: vars.$breakpoint-desktop) {
+    .skills {
+        display: flex;
+        align-items: center;
+    }
+
+    // 3 columns: heading | note | empty space above the sticker.
+    // The last column has the same width as the sticker column below,
+    // so the note ends exactly above the end of "Angular".
+    .content-wrapper {
+        display: grid;
+        grid-template-columns: auto 1fr 18rem;
+        column-gap: vars.$spacing-l;
+        align-items: center;
+    }
+
+    .background {
+        background-image: url("assets/img/design/skills-note-desktop.webp");
+        padding: vars.$spacing-l vars.$spacing-xl;
+    }
+
+    .tech-grid {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(5, 1fr) 18rem; // 18rem = same as above
+        width: 90%;
+        justify-self: end;
+    }
+
+    .tech-item img {
+        width: 5rem;
+        height: 5rem;
+        filter: grayscale(1);
+        transition: filter 0.3s ease, scale 0.3s ease;
+    }
+
+    .tech-item:hover img {
+        filter: none;
+    }
+
+    .pull-to-peel {
+        grid-column: 6;
+        grid-row: 1 / span 2;
+        min-height: 240px;
     }
 }

@@ -2,6 +2,7 @@
 
 $text-white: #F8F9FA;
 $text-black: #0E1013;
+$color-dark: #1D1D1D; // dark background (project details, contact)
 
 
 // Highlights
@@ -9,6 +10,22 @@ $text-black: #0E1013;
 $color-primary: #BAE011;
 $color-secondary: #7E4AE7;
 $color-tertiary: #E08C05;
+
+// Form colors
+
+$color-error: #FF4D2E;
+$color-gray: #8C8C8C;
+
+// Breakpoint for the desktop layout
+
+$breakpoint-desktop: 1024px;
+
+// Max width of the content on large screens
+
+$content-width: 85rem;
+
+// Desktop: content never closer than 5% to the screen edge
+$content-width-desktop: min($content-width, 90vw);
 
 // Spacings
 

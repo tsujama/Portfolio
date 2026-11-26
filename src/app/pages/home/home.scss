@@ -1,5 +1,14 @@
 @use "../../styles/mixins" as mixins;
+@use "../../styles/variables" as vars;
 
 .contact-background {
-     @include mixins.section-background("/Design material/01_Background/Design Size Relation@3x/06_Contact.webp");
+     @include mixins.section-background("assets/img/design/bg-contact.webp");
+     background-position: center top; // keeps the torn edge at the top visible
+}
+
+// Desktop: only as tall as contact + footer, no empty space below
+@media (min-width: vars.$breakpoint-desktop) {
+     .contact-background {
+          min-height: 0;
+     }
 }

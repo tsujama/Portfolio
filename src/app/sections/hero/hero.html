@@ -1,29 +1,56 @@
-<main class="page-wrapper">
+<div class="page-wrapper">
     <app-header></app-header>
 
     <section id="hero" class="hero">
         <div class="content-wrapper section-padding flex flex-column gap-l">
-            <div>
-                <button class="btn btn-white">Hello world</button>
+
+            <div class="hello-wrapper">
+                <button class="btn btn-white hello-button">
+                    <span class="hello-text">{{ language.texts().hero.hello }}</span>
+                    <span class="intro-text">{{ language.texts().hero.intro }}</span>
+                </button>
+
+                <span class="wave">👋</span>
             </div>
+
+            <!-- Each letter is its own <span>, so only the letter under the mouse reacts -->
             <div class="middle">
-                <h1 class="title">Frontend</h1>
-                <h1 class="title">DEVELOPER</h1>
+                @for (line of titleLines; track line) {
+                <h1 class="title">
+                    @for (letter of line.split(''); track $index) {<span class="letter" [attr.data-swap]="swapCase(letter)">{{ letter }}</span>}
+                </h1>
+                }
             </div>
+
             <div class="right">
-                <a href="#contact" class="btn btn-white btn-shadow" [class.clicked]="isClicked"
+                <a routerLink="/" fragment="contact" class="btn btn-white btn-shadow" [class.clicked]="isClicked"
                     (click)="isClicked = true">
-                    Get in Touch
+                    {{ language.texts().hero.button }}
                 </a>
             </div>
+
             <div class="img-wrapper middle">
                 <div class="flex-center">
-                    <img src="/assets/img/Michelle.webp" width="100%" alt="Michelle">
+                    <img src="assets/img/Michelle.webp" width="100%" alt="Michelle">
                 </div>
                 <div class="flex-center">
                     <p>Michelle :)</p>
                 </div>
             </div>
+
+        </div>
+
+        <!-- Social links bottom left (desktop only) -->
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/michelle-reuter-652146452" target="_blank" aria-label="LinkedIn">
+                <img src="assets/icons/linkedin.svg" alt="">
+            </a>
+            <a href="https://github.com/tsujama" target="_blank" aria-label="GitHub">
+                <img src="assets/icons/github.svg" alt="">
+            </a>
+            <a href="mailto:michelle.reuter1998@web.de" aria-label="Email">
+                <img src="assets/icons/mail.svg" alt="">
+            </a>
         </div>
     </section>
-</main>
+</div>

@@ -1,43 +1,78 @@
 <section id="contact" class="contact text-white">
-    <div class="section-padding">
-        <div class="flex-between margin-m">
-            <p>CONTACT ME</p>
-            <p>IMG</p>
+    <div class="content-wrapper section-padding">
+        <div class="contact-intro">
+            <div class="flex-between margin-m">
+                <p>{{ language.texts().contact.eyebrow }}</p>
+                <app-round-sticker />
+            </div>
+            <h2 class="heading-h2">{{ language.texts().contact.title }}</h2>
+            <p class="margin-l">{{ language.texts().contact.text }}</p>
         </div>
-        <h2 class="heading-h2">Ready to work together?</h2>
-        <p class="margin-l">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Minus vitae, dolor magni quae hic nesciunt enim voluptatem!
-            Veniam similique corrupti officiis, quasi reiciendis dolorem.
-            Dolorum fuga facilis quod nostrum iure.
-        </p>
-        
-        <form class="contact-form flex flex-column gap-s">
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="contact-form flex flex-column gap-s">
+            <!-- The <small> elements are always there (even when empty), so nothing moves when an error appears -->
             <div class="form-group gap-s">
-                <label for="name">What's your name?</label>
-                <input type="text" id="name" name="name" placeholder="Your name goes here">
+                <label for="name">{{ language.texts().contact.nameLabel }}</label>
+                <input id="name" type="text" formControlName="name" autocomplete="name"
+                    [placeholder]="language.texts().contact.namePlaceholder">
+                <small class="red">
+                    @if (form.controls.name.touched && form.controls.name.invalid) {
+                    {{ language.texts().contact.nameError }}
+                    }
+                </small>
             </div>
 
             <div class="form-group gap-s">
-                <label for="email">What's your email?</label>
-                <input type="email" id="email" name="email" placeholder="youremail@email.com">
+                <label for="email">{{ language.texts().contact.emailLabel }}</label>
+                <input id="email" type="email" formControlName="email" autocomplete="email"
+                    [placeholder]="language.texts().contact.emailPlaceholder">
+                <small class="red">
+                    @if (form.controls.email.touched && form.controls.email.invalid) {
+                    {{ language.texts().contact.emailError }}
+                    }
+                </small>
             </div>
 
             <div class="form-group gap-s margin-l">
-                <label for="text">How can I help you?</label>
-                <input type="text" id="text" name="text" placeholder="Hello Michelle, I am interested in...">
+                <label for="text">{{ language.texts().contact.messageLabel }}</label>
+                <textarea id="text" rows="4" formControlName="message"
+                    [placeholder]="language.texts().contact.messagePlaceholder"></textarea>
+                <small class="red">
+                    @if (form.controls.message.touched && form.controls.message.invalid) {
+                    {{ language.texts().contact.messageError }}
+                    }
+                </small>
             </div>
 
             <div class="privacy-group gap-s margin-l">
-                <input type="checkbox" id="privacyPolicy" name="privacyPolicy">
+                <input type="checkbox" id="privacyPolicy" formControlName="acceptTerms">
                 <label for="privacyPolicy">
-                    I've read the <a href="#">privacy policy</a> and agree to the
-                    processing of my data as outlined.
+                    {{ language.texts().contact.privacyBefore }}
+                    <a routerLink="/legal-notice" fragment="privacy" target="_blank">{{ language.texts().contact.privacyLink }}</a>
+                    {{ language.texts().contact.privacyAfter }}
                 </label>
+                <small class="red">
+                    @if (form.controls.acceptTerms.touched && form.controls.acceptTerms.invalid) {
+                    {{ language.texts().contact.privacyError }}
+                    }
+                </small>
             </div>
-            <div class="submit-wrapper flex gap-l">
-                <img src="\Design material\00_Hand-drawn lines\05_Contact\Color option 2.png" width="50%">
-                <input class="btn btn-white btn-shadow" type="submit" value="Send">
+            <div class="submit-wrapper flex-between gap-l">
+                <img class="arrow" src="assets/img/design/arrow-contact.webp" alt="">
+                <button type="submit" [disabled]="form.invalid || status() === 'sending'" class="btn btn-white btn-shadow">
+                    {{ language.texts().contact.send }}
+                </button>
             </div>
+
+            <!-- Feedback after sending -->
+            <p class="feedback">
+                @if (status() === 'success') {
+                {{ language.texts().contact.success }}
+                }
+                @if (status() === 'error') {
+                <span class="red">{{ language.texts().contact.failure }}</span>
+                }
+            </p>
         </form>
     </div>
 </section>

@@ -1,15 +1,11 @@
 <section id="skills" class="skills text-white">
     <div class="content-wrapper section-padding">
         <div class="flex flex-column">
-            <p class="margin-s right">MY STACK</p>
-            <h2 class="heading-h2 circled right">Skill set</h2>
+            <p class="margin-s right">{{ language.texts().skills.eyebrow }}</p>
+            <h2 class="heading-h2 circled right">{{ language.texts().skills.title }}</h2>
         </div>
         <div>
-            <p class="text-black background margin-l">
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Iste incidunt voluptatum dignissimos
-                quidem exercitationem aperiam totam vero magni, quos similique natus quasi aliquid reiciendis
-                voluptatem iusto quo nulla! Iusto, quia.
-            </p>
+            <p class="text-black background margin-l">{{ language.texts().skills.text }}</p>
         </div>
         <div class="tech-grid">
             @for (tech of techStack; track tech.name) {
@@ -22,17 +18,18 @@
 
                 <img class="sticker-base" [src]="stickers[2]" alt="Skill sticker">
 
-                <div class="future-tech">
-                    <h3>Also, I'm interested<br>in diving into:</h3>
+                <!-- Only visible once the sticker is being peeled off -->
+                <div class="future-tech" [class.visible]="currentSticker() > 0">
+                    <h3>{{ language.texts().skills.interested }}</h3>
 
                     <div class="future-tech-icons">
                         <div class="future-tech-item">
-                            <img src="/assets/icons/React.png" alt="React">
+                            <img src="assets/icons/React.png" alt="React">
                             <span>React</span>
                         </div>
 
                         <div class="future-tech-item">
-                            <img src="/assets/icons/Vue.js.png" alt="Vue.js">
+                            <img src="assets/icons/Vue.js.png" alt="Vue.js">
                             <span>Vue.js</span>
                         </div>
                     </div>
@@ -46,9 +43,9 @@
                     <div class="sticker-front" [class.fading]="isFading()">
                         <img class="sticker-layer" [src]="stickers[0]" alt="Skill sticker">
 
-                        <img class="peel-arrow" src="/Design material/03_Stickers/Arrow.png" width="25%">
+                        <img class="peel-arrow" src="assets/img/design/arrow-peel.webp" width="25%" alt="">
 
-                        <p>Pull to peel</p>
+                        <p>{{ language.texts().skills.peel }}</p>
                     </div>
                     }
 

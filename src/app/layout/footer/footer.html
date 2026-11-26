@@ -1,15 +1,15 @@
-<footer class="footer" 
+<footer class="footer content-wrapper"
     [class.text-white]="textColor !== 'black'"
     [class.text-black]="textColor === 'black'">
     <div class="footer-top">
-        <a class="logo" href="/">MR</a>
+        <a routerLink="/" aria-label="Home"><app-logo /></a>
         <p>© Michelle Reuter 2026</p>
     </div>
 
     <nav class="navigation">
-        <a class="legal-notice" [routerLink]="['legal-notice']">Legal Notice</a>
-        <a href="https://github.com/tsujama/" target="_blank">GitHub</a>
-        <a href="https://de.linkedin.com/" target="_blank">LinkedIn</a>
-        <a href="mailto:michelle.reuter1998@web.de">Email</a>
+        <a class="legal-notice" routerLink="/legal-notice">{{ language.texts().footer.legalNotice }}</a>
+        <a href="https://github.com/tsujama" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/michelle-reuter-652146452" target="_blank">LinkedIn</a>
+        <a href="mailto:michelle.reuter1998@web.de">{{ language.texts().footer.email }}</a>
     </nav>
 </footer>

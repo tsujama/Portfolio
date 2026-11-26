@@ -2,23 +2,39 @@
 @use '../../styles/variables' as vars;
 
 .contact {
-    @include mixins.section-background("/Design material/01_Background/Design Size Relation@3x/06_Contact.webp");
+    @include mixins.section-background();
+}
+
+app-round-sticker {
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.arrow {
+    width: 50%;
+    animation: underline-wipe 4.5s ease-in-out infinite;
 }
 
 .contact-form {
     width: 100%;
 
+    // ===== Input fields (name, email, message) =====
     .form-group {
         display: flex;
         flex-direction: column;
-        padding: 0.5rem 1.5rem 1rem;
+        padding: vars.$spacing-s vars.$spacing-m vars.$spacing-m;
+        // Top border is invisible, so nothing jumps on focus
+        border-top: 1px solid transparent;
         border-bottom: 1px solid vars.$color-primary;
+        transition: border-color 0.2s ease;
 
         label {
             font-size: vars.$font-2xl;
+            transition: color 0.2s ease;
         }
 
-        input {
+        input,
+        textarea {
             background: transparent;
             border: none;
             outline: none;
@@ -31,21 +47,58 @@
                 color: vars.$text-white;
                 opacity: 1;
             }
+
+            // Chrome/Safari autofill should not change the design
+            &:-webkit-autofill {
+                -webkit-text-fill-color: vars.$text-white;
+                transition: background-color 9999s;
+            }
+        }
+
+        textarea {
+            resize: none; // the field can't be dragged bigger with the mouse
+        }
+
+        // Error state: field was touched and is invalid
+        &:has(.ng-touched.ng-invalid):not(:focus-within):not(:hover) {
+            border-top-color: vars.$color-gray;
+            border-bottom-color: vars.$color-gray;
+
+            label {
+                color: vars.$color-tertiary;
+            }
+        }
+
+        &:hover,
+        &:focus-within {
+            border-top-color: vars.$color-secondary;
+            border-bottom-color: vars.$color-secondary;
+
+            label {
+                color: vars.$color-tertiary;
+            }
         }
     }
 
+    .red {
+        color: vars.$color-error;
+        font-size: vars.$font-sm;
+    }
+
+    // Space for the error message is always reserved, so nothing moves
+    small.red {
+        min-height: 1.3em;
+    }
+
+    // ===== Privacy checkbox =====
     .privacy-group {
         display: flex;
+        flex-wrap: wrap; // lets the error message wrap into a new line
         align-items: flex-start;
-        gap: 0.75rem;
-
-        input {
-            margin-top: 0.25rem;
-            accent-color: vars.$color-primary;
-        }
 
         label {
-            font-size: vars.$font-base;
+            flex: 1;
+            font-size: vars.$font-sm;
             line-height: 1.4;
         }
 
@@ -53,32 +106,132 @@
             color: vars.$color-secondary;
             text-decoration: none;
             cursor: pointer;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: vars.$color-primary;
+            }
+        }
+
+        // Error message takes the full width, so it is below the checkbox
+        .red {
+            flex-basis: 100%;
+        }
+
+        input[type="checkbox"] {
+            -webkit-appearance: none;
+            appearance: none;
+            display: grid;
+            place-content: center;
+            width: 18px;
+            height: 18px;
+            margin: 0.15rem 0 0;
+            border: 2px solid vars.$color-secondary;
+            border-radius: 3px;
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.15s ease;
+
+            &:hover {
+                background: rgba(vars.$color-secondary, 0.3);
+            }
+
+            // Checkmark in the primary color, invisible at first (scale(0))
+            &::after {
+                content: '';
+                width: 10px;
+                height: 10px;
+                background: vars.$color-primary;
+                clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+                transform: scale(0);
+                transition: transform 0.12s ease-in-out;
+            }
+
+            &:checked::after {
+                transform: scale(1);
+            }
+
+            &:focus-visible {
+                outline: 2px solid vars.$color-secondary;
+                outline-offset: 2px;
+            }
         }
     }
 
-    input[type="submit"] {
-        align-self: flex-end;
-        width: 50%;
-        border-radius: 2rem;
-        background: transparent;
-        color: vars.$text-white;
-        cursor: pointer;
-    }
-
-    input[type="checkbox"] {
-        appearance: none;
-        width: 18px;
-        height: 18px;
-        border: 2px solid vars.$color-secondary;
-        border-radius: 3px;
-        background: transparent;
-        cursor: pointer;
-        flex-shrink: 0;
-    }
-
+    // ===== Send button =====
     .submit-wrapper {
-        display: flex;
+        button[type="submit"] {
+            margin-left: auto; // pushes the button to the right
+            padding: vars.$spacing-s vars.$spacing-l;
+            border: 2px solid vars.$text-white;
+            border-radius: 2rem;
+            background: transparent;
+            color: vars.$text-white;
+            font: inherit;
+            cursor: pointer;
+            box-shadow: 3px 4px 0 vars.$text-white;
+            transition: all 0.2s ease;
+
+            &:hover:not(:disabled) {
+                background-color: vars.$color-secondary;
+                border-color: vars.$color-secondary;
+            }
+
+            &:disabled {
+                border-color: vars.$color-gray;
+                color: vars.$color-gray;
+                box-shadow: 3px 4px 0 rgba(vars.$color-gray, 0.5);
+                cursor: not-allowed;
+            }
+        }
     }
 
+    .feedback {
+        min-height: 3rem;
+        text-align: right;
+        color: vars.$color-primary;
+    }
+}
 
+@media (min-width: vars.$breakpoint-desktop) {
+    // No full screen height here, otherwise there is a big gap before the footer
+    .contact {
+        min-height: 0;
+    }
+
+    .content-wrapper {
+        position: relative; // reference point for the sticker
+        padding-bottom: vars.$spacing-xl;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: vars.$spacing-2xl;
+        align-items: start;
+    }
+
+    app-round-sticker {
+        position: absolute;
+        top: vars.$spacing-xl;
+        right: vars.$spacing-m;
+        width: 150px;
+        transform: rotate(-10deg);
+    }
+
+    .contact-form {
+        padding-top: 110px;
+    }
+
+    // Arrow sits left of the form, at the height of the privacy checkbox, and points to it.
+    // It is positioned relative to the send button row (.submit-wrapper):
+    // right: 100% = left of the form, bottom: 100% + ... = up at the checkbox line.
+    .submit-wrapper {
+        position: relative;
+    }
+
+    .arrow {
+        position: absolute;
+        right: calc(100% + vars.$spacing-l);
+        bottom: calc(100% + vars.$spacing-l + vars.$spacing-m);
+        width: 16rem;
+    }
 }

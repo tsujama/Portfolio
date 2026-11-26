@@ -2,68 +2,59 @@
     <div class="shadow">
         <app-header></app-header>
     </div>
-    <section class="project-detail">
-        <div class="margin-l">
-            <h1 class="heading-underline">{{ detail().name }}</h1>
-        </div>
-        <div class="margin-l">
-            <h3>Description</h3>
-            <p>{{ detail().description }}</p>
-        </div>
-        <div class="margin-l">
-            <h3>Implementation Details</h3>
-            <p>{{ detail().details }}</p>
-        </div>
-        <div class="flex gap-s margin-l">
-            <h3>Duration:</h3>
-            <p>{{ detail().duration }}</p>
-        </div>
-        <div class="flex gap-l margin-l">
-            @for (technologie of detail().technologies; track $index) {
-            <p>{{ detail().technologies[$index]}}</p>
-            }
-        </div>
-        <div class="margin-l">
-            <img [src]="detail().img" width="100%">
-        </div>
-        <div class="flex-end gap-l margin-xl">
-            <a href="{{ detail().github }}" class="btn btn-white btn-shadow">
-                Github
-            </a>
-            <a href="{{ detail().test }}" class="btn btn-white btn-shadow">
-                Live Test
-            </a>
-        </div>
-        <div class="button-wrapper text-white margin-m">
+    <section class="project-detail content-wrapper">
+        <!-- Back to the projects section on the home page -->
+        <a class="back margin-l" routerLink="/" fragment="projects">
+            <img src="assets/img/design/arrow-back.webp" alt="">
+            {{ language.texts().projectDetail.back }}
+        </a>
 
-            @if (currentIndex() > 0) {
-            <a class="back" [routerLink]="['/project-details', projectService.projectList()[currentIndex() - 1].name]">
-                <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Breadcrumb arrow 2.png"
-                    width="17%">
-                Go Back
-            </a>
-            } @else {
-            <span class="back disabled">
-                <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Breadcrumb arrow 2.png"
-                    width="17%">
-                Go Back
-            </span>
-            }
-
-            @if (currentIndex() < projectService.projectList().length - 1) { <a class="next"
-                [routerLink]="['/project-details', projectService.projectList()[currentIndex() + 1].name]">
-                Next Project
-                <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Next project arrow 2.png"
-                    width="15%">
-                </a>
-                } @else {
-                <span class="next disabled">
-                    Next Project
-                    <img src="/Design material/00_Hand-drawn lines/03_Portfolio/Breadcrumbs/Next project arrow 2.png"
-                        width="15%">
-                </span>
+        <div class="project-info">
+            <div class="margin-l">
+                <h1 class="heading-underline">{{ detail().name }}</h1>
+            </div>
+            <div class="margin-l">
+                <h3>{{ language.texts().projectDetail.description }}</h3>
+                <p>{{ detail().description[language.current()] }}</p>
+            </div>
+            <div class="margin-l">
+                <h3>{{ language.texts().projectDetail.implementation }}</h3>
+                <p>{{ detail().details[language.current()] }}</p>
+            </div>
+            <p class="margin-l">
+                <strong>{{ language.texts().projectDetail.duration }}</strong>
+                {{ detail().duration[language.current()] }}
+            </p>
+            <div class="flex gap-l margin-l technologies">
+                @for (technology of detail().technologies; track $index) {
+                <p>{{ technology }}</p>
                 }
+            </div>
+        </div>
 
+        <div class="project-media">
+            <div class="image-wrapper margin-l">
+                <img [src]="detail().img" width="100%" [alt]="detail().name">
+                <app-round-sticker color="orange" />
+            </div>
+            <div class="flex-end gap-l margin-l">
+                @if (detail().github) {
+                <a [href]="detail().github" target="_blank" class="btn btn-white btn-shadow">
+                    GitHub
+                </a>
+                }
+                @if (detail().test) {
+                <a [href]="detail().test" target="_blank" class="btn btn-white btn-shadow">
+                    {{ language.texts().projectDetail.liveTest }}
+                </a>
+                }
+            </div>
+
+            <!-- After the last project it starts again with the first one -->
+            <a class="next" [routerLink]="['/project-details', nextProjectName()]">
+                {{ language.texts().projectDetail.next }}
+                <img src="assets/img/design/arrow-next.webp" alt="">
+            </a>
         </div>
     </section>
 </main>

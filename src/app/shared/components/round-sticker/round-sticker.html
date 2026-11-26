@@ -1,0 +1,14 @@
+<img class="background" [src]="'assets/img/design/sticker-' + color + '.webp'" alt="">
+
+<svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+        <!-- A full circle, starting at the top, clockwise -->
+        <path id="name-ring" d="M 50,12 A 38,38 0 1 1 50,88 A 38,38 0 1 1 50,12" />
+    </defs>
+    <!-- textLength = length of the circle, so the text goes around exactly once -->
+    <text>
+        <textPath href="#name-ring" textLength="237" lengthAdjust="spacing">Frontend Developer • Michelle Reuter • Frontend Developer • Michelle Reuter •</textPath>
+    </text>
+</svg>
+
+<app-logo />

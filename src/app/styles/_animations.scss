@@ -1,0 +1,47 @@
+
+// Appears from left to right and disappears again
+@keyframes underline-wipe {
+    0% {
+        clip-path: inset(0 100% 0 0); // nothing visible
+    }
+    25% {
+        clip-path: inset(0 0 0 0); // appeared from left to right
+    }
+    65% {
+        clip-path: inset(0 0 0 0);
+    }
+    90% {
+        clip-path: inset(0 100% 0 0); // runs backwards: disappears from right to left
+    }
+    100% {
+        clip-path: inset(0 100% 0 0);
+    }
+}
+
+// Mirrored: appears from right to left (arrow in Thoughts, circle in Skills)
+@keyframes arrow-wipe {
+    0% {
+        clip-path: inset(0 0 0 100%); // nothing visible
+    }
+    25% {
+        clip-path: inset(0 0 0 0);
+    }
+    65% {
+        clip-path: inset(0 0 0 0);
+    }
+    90% {
+        clip-path: inset(0 0 0 100%);
+    }
+    100% {
+        clip-path: inset(0 0 0 100%);
+    }
+}
+
+// Users with "reduce motion" enabled on their device see everything without animation
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+    }
+}

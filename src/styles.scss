@@ -1,6 +1,8 @@
 @use "./app/styles/buttons";
 @use './app/styles/utilities';
+@use './app/styles/animations';
 @use './app/styles/fonts' as fonts;
+@use './app/styles/variables' as vars;
 
 * {
     margin: 0;
@@ -8,7 +10,30 @@
     box-sizing: border-box;
 }
 
+// Rotated elements should not create a horizontal scrollbar
+html,
+body {
+    overflow-x: clip;
+}
+
+// Large screens: everything measured in rem (texts, spacings, content width) grows a little.
+// 16px up to about 1440px screen width, then slowly bigger, at most 20px (from about 2200px).
+@media (min-width: vars.$breakpoint-desktop) {
+  html {
+    font-size: clamp(1rem, 0.5rem + 0.55vw, 1.25rem);
+  }
+}
+
 body {
   font-family: fonts.$font-primary;
   font-weight: 400;
+  background-color: vars.$text-white;
+}
+
+p {
+  font-size: vars.$font-lg;
+}
+
+h3 {
+  font-size: vars.$font-xl;
 }

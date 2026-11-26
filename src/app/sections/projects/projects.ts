@@ -1,6 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Language } from '../../shared/services/language';
+// "as ProjectService" because this component is also called "Projects"
+import { Projects as ProjectService } from '../../shared/services/projects';
 
+/** Projects section: shows a preview card for each project with a link to its detail page. */
 @Component({
   imports: [RouterLink],
   selector: 'app-projects',
@@ -8,21 +12,9 @@ import { RouterLink } from '@angular/router';
   templateUrl: './projects.html',
 })
 export class Projects {
-  projects = [
-    {
-      name: "Join", 
-      description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, id possimus.Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, id possimus.",
-      img: "/assets/img/join.png"
-    },
-    {
-      name: "El Pollo Loco", 
-      description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, id possimus.Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, id possimus.",
-      img: "/assets/img/el-pollo-loco.png"
-    },
-    {
-      name: "Pokedex", 
-      description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, id possimus.Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, id possimus.",
-      img: "/assets/img/el-pollo-loco.png"
-    },
-  ];
+  /** The selected language. */
+  language = inject(Language);
+
+  /** All projects, taken from the project service. */
+  projects = inject(ProjectService).projectList();
 }

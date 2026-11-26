@@ -1,59 +1,111 @@
-# Portfolio
+# Portfolio – Michelle Reuter
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+Mein Portfolio als Frontend Developer, gebaut mit Angular 22 und SCSS.
 
-## Development server
+## Befehle
 
-To start a local development server, run:
+| Befehl          | Wirkung                                              |
+| --------------- | ---------------------------------------------------- |
+| `npm install`   | Abhängigkeiten installieren                          |
+| `npm start`     | Entwicklungsserver auf `http://localhost:4200`       |
+| `npm run build` | Produktions-Build nach `dist/Portfolio/browser`      |
+| `npm run build:da` | Build für den Unterordner `/portfolio/` (Developer Akademie) |
+| `npm test`      | Tests ausführen                                      |
 
-```bash
-ng serve
+## Ordnerstruktur
+
+```
+src/app/
+├── layout/            Header und Footer
+├── pages/             Seiten: home, project-details, legal-notice
+├── sections/          Abschnitte der Startseite (hero, about, skills, ...)
+├── shared/
+│   ├── components/    logo, round-sticker
+│   ├── i18n/          translations.ts (Texte EN/DE)
+│   ├── interface/     Typen
+│   └── services/      language.ts, projects.ts
+└── styles/            Variablen, Mixins, Animationen, Buttons, Hilfsklassen
+public/
+├── assets/            Bilder und Icons, die die Website benutzt
+├── contact.php        verschickt die Nachrichten des Kontaktformulars
+└── .htaccess          HTTPS und Routing auf Apache-Servern
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Wo ändere ich was?
 
-## Code scaffolding
+| Ich will ... ändern              | Datei                                          |
+| -------------------------------- | ---------------------------------------------- |
+| Texte der Oberfläche (EN/DE)     | `shared/i18n/translations.ts`                  |
+| Projekte, Projekttexte, Links    | `shared/services/projects.ts`                  |
+| Rückmeldungen aus dem Team       | `sections/thoughts/thoughts.ts`                |
+| E-Mail, GitHub, LinkedIn         | direkt im HTML von Header, Hero und Footer     |
+| Anschrift und Hosting-Anbieter   | `pages/legal-notice/legal-notice.html` (grün) |
+| Impressum und Datenschutz        | `pages/legal-notice/legal-notice.html`         |
+| Farben, Abstände, Schriftgrößen  | `styles/_variables.scss`                       |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## So funktioniert die Übersetzung
 
-```bash
-ng generate component component-name
-```
+1. `shared/i18n/translations.ts` enthält zwei Objekte: `EN` und `DE`. `DE` hat den Typ von `EN`,
+   deshalb meldet TypeScript jeden fehlenden Eintrag.
+2. Der Service `Language` merkt sich im Signal `current`, ob `'en'` oder `'de'` gewählt ist.
+   Das berechnete Signal `texts` liefert dazu das passende Objekt.
+3. Komponenten holen sich die Texte so:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+   ```ts
+   language = inject(Language);
+   ```
 
-```bash
-ng generate --help
-```
+   ```html
+   <h2>{{ language.texts().about.title }}</h2>
+   ```
 
-## Building
+4. Der Schalter im Header ruft `language.toggle()` auf. Weil alles Signals sind,
+   aktualisieren sich alle Texte sofort. Die Wahl wird im `localStorage` gespeichert.
+5. Texte, die zu Daten gehören (Projekte, Rückmeldungen), haben die Form `{ en: '...', de: '...' }`
+   und werden mit `project.description[language.current()]` ausgegeben.
+6. Die Rechtstexte sind zu lang für die Übersetzungsdatei. Sie stehen in der HTML-Datei in einem
+   `@if (language.current() === 'de') { ... } @else { ... }`.
 
-To build the project run:
+**Neuen Text hinzufügen:** Eintrag in `EN` anlegen, denselben in `DE` ergänzen,
+im Template mit `{{ language.texts().bereich.name }}` verwenden.
 
-```bash
-ng build
-```
+## Design
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- **Breakpoint:** Ab `1024px` gilt das Desktop-Layout: `@media (min-width: vars.$breakpoint-desktop) { ... }`.
+- **Widescreen:** `.content-wrapper` begrenzt den Inhalt, die Hintergründe bleiben bildschirmbreit.
+- **Animationen:** `underline-wipe` und `arrow-wipe` in `styles/_animations.scss`.
+  Bei der Systemeinstellung "Bewegung reduzieren" werden Animationen abgeschaltet.
+- **Hero:** Das Foto wird mit derselben Verzögerung (1.5s) farbig, mit der "Hello world" wechselt.
+- **Hover auf der Überschrift:** Jeder Buchstabe ist ein `<span>`. Die andere Schreibweise steht im
+  Attribut `data-swap` und wird beim Hover eingeblendet.
 
-## Running unit tests
+## Kontaktformular
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. `contact.ts` prüft die Eingaben. Fehler erscheinen erst, wenn ein Feld verlassen wurde (`touched`).
+2. Die Daten gehen als JSON per `POST` an `contact.php`.
+3. `contact.php` prüft sie erneut und verschickt sie mit `mail()`.
+4. Das Formular zeigt eine Erfolgs- oder Fehlermeldung.
 
-```bash
-ng test
-```
+Mit `npm start` läuft kein PHP, deshalb erscheint lokal immer die Fehlermeldung.
 
-## Running end-to-end tests
+## Veröffentlichen
 
-For end-to-end (e2e) testing, run:
+1. Grün markierte Platzhalter in `legal-notice.html` ausfüllen.
+2. In `public/contact.php` bei `$sender` eine Adresse der eigenen Domain eintragen.
+3. `npm run build`
+4. Den **Inhalt** von `dist/Portfolio/browser/` auf den Webspace laden
+   (auch die versteckte Datei `.htaccess`).
+5. SSL-Zertifikat beim Hosting-Anbieter aktivieren.
+6. Testen: Unterseite neu laden, Formular absenden, Mail-Eingang und Spam-Ordner prüfen.
 
-```bash
-ng e2e
-```
+**Website in einem Unterordner** (z. B. `michellereuter.developerakademie.net/portfolio/`):
+statt `npm run build` den Befehl `npm run build:da` verwenden und den Inhalt von
+`dist/Portfolio/browser/` in den Ordner `portfolio` hochladen. Heißt der Ordner anders,
+in `package.json` beim Skript `build:da` den Ordnernamen anpassen.
+Sonst ändert sich nichts: Alle Bildpfade sind relativ (`assets/...` ohne `/` am Anfang)
+und funktionieren deshalb im Unterordner und direkt auf einer Domain.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Code-Dokumentation
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Klassen, Methoden, Eigenschaften und Typen sind mit [TSDoc](https://tsdoc.org/)-Kommentaren
+(`/** ... */`) beschrieben. VS Code zeigt sie beim Darüberfahren an.

@@ -3,8 +3,8 @@
   <!-- Top row -->
   <div class="header-top">
 
-    <a class="logo" href="/">
-      MR
+    <a class="logo" routerLink="/" (click)="closeMenu()" aria-label="Home">
+      <app-logo />
     </a>
 
     <button
@@ -25,37 +25,38 @@
   <!-- Expandable menu -->
   <div class="menu-content" [class.open]="menuOpen">
 
+    <!-- routerLink + fragment instead of href="#about": also works from the legal notice and project pages -->
     <nav class="navigation">
-      <a href="#about" (click)="closeMenu()">About me</a>
-      <a href="#skills" (click)="closeMenu()">Skills</a>
-      <a href="#projects" (click)="closeMenu()">Projects</a>
-      <a href="#contact" (click)="closeMenu()">Contact</a>
+      <a routerLink="/" fragment="about" (click)="closeMenu()">{{ language.texts().header.about }}</a>
+      <a routerLink="/" fragment="skills" (click)="closeMenu()">{{ language.texts().header.skills }}</a>
+      <a routerLink="/" fragment="projects" (click)="closeMenu()">{{ language.texts().header.projects }}</a>
+      <a routerLink="/" fragment="contact" (click)="closeMenu()">{{ language.texts().header.contact }}</a>
     </nav>
 
-    <!-- Language switch -->
+    <!-- Language switch: checked = German -->
     <div class="language-switch">
-      <span class="language-de">DE</span>
+      <span class="language-en">EN</span>
 
       <label class="switch">
-        <input type="checkbox">
+        <input type="checkbox" [checked]="language.current() === 'de'" (change)="language.toggle()">
         <span class="slider"></span>
       </label>
 
-      <span class="language-en">EN</span>
+      <span class="language-de">DE</span>
     </div>
 
     <!-- Social media links -->
     <div class="social-links">
-      <a href="https://www.linkedin.com/" aria-label="LinkedIn">
-        in
+      <a href="https://www.linkedin.com/in/michelle-reuter-652146452" target="_blank" aria-label="LinkedIn">
+        <img src="assets/icons/linkedin.svg" alt="">
       </a>
 
-      <a href="https://github.com/" aria-label="GitHub">
-        GH
+      <a href="https://github.com/tsujama" target="_blank" aria-label="GitHub">
+        <img src="assets/icons/github.svg" alt="">
       </a>
 
-      <a href="mailto:deine-email@example.com" aria-label="Email">
-        @
+      <a href="mailto:michelle.reuter1998@web.de" aria-label="Email">
+        <img src="assets/icons/mail.svg" alt="">
       </a>
     </div>
 

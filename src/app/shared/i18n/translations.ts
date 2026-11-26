@@ -1,0 +1,170 @@
+/**
+ * All texts of the website in English (EN) and German (DE).
+ * New text? -> add it to EN AND DE, then use it in the HTML:
+ * {{ language.texts().section.name }}
+ *
+ * Project texts are in shared/services/projects.ts,
+ * the legal texts directly in legal-notice.html.
+ */
+export const EN = {
+  header: {
+    about: 'About me',
+    skills: 'Skills',
+    projects: 'Projects',
+    contact: 'Contact',
+  },
+  hero: {
+    hello: 'Hello world',
+    intro: "I'm Michelle Reuter",
+    button: 'Get in touch',
+  },
+  about: {
+    eyebrow: "WHO'S MICHELLE?",
+    title: 'About me',
+    text: "Hi there, I'm Michelle, a frontend developer based in Stuttgart. I enjoy turning ideas and designs into clear, responsive websites that are easy to use. What I like most about coding is that every challenge teaches me something new while I look for a clean and efficient solution.",
+    collaborate: "Let's collaborate and build something remarkable together!",
+    button: "Let's talk",
+    based: 'Based in Stuttgart',
+    relocate: 'Open to relocate',
+    remote: 'Open to work remotely',
+  },
+  skills: {
+    eyebrow: 'MY STACK',
+    title: 'Skill set',
+    text: 'I build web applications with HTML, CSS, JavaScript, TypeScript and Angular. I work with Git, REST APIs and Scrum, and I am always keen to learn new technologies.',
+    interested: "Also, I'm interested in diving into:",
+    peel: 'Pull to peel',
+  },
+  projects: {
+    eyebrow: 'MY CRAFT',
+    title: 'Projects',
+    text: 'Take a look at my work and try it out. In my projects I focus on responsive, user-friendly interfaces and clean, readable code.',
+    details: 'Project details',
+    featured: 'Featured Project',
+    checkDetails: 'Check all details',
+  },
+  projectDetail: {
+    back: 'Go back',
+    next: 'Next project',
+    description: 'Description',
+    implementation: 'Implementation details',
+    duration: 'Duration:',
+    liveTest: 'Live test',
+  },
+  thoughts: {
+    eyebrow: 'IN THEIR WORDS:',
+    title: "Colleagues' Thoughts",
+    profile: 'Profile',
+  },
+  contact: {
+    eyebrow: 'CONTACT ME',
+    title: 'Ready to work together?',
+    text: 'I am looking for opportunities as a frontend developer. If you have an open position or a project in mind, send me a message. I would love to contribute my skills and my enthusiasm to your team.',
+    nameLabel: "What's your name?",
+    namePlaceholder: 'Your name goes here',
+    nameError: 'Oops! It seems your name is missing.',
+    emailLabel: "What's your email?",
+    emailPlaceholder: 'youremail@email.com',
+    emailError: 'Oops! Please enter a valid email address.',
+    messageLabel: 'How can I help you?',
+    messagePlaceholder: 'Hello Michelle, I am interested in...',
+    messageError: 'Please write at least 10 characters.',
+    privacyBefore: "I've read the",
+    privacyLink: 'privacy policy',
+    privacyAfter: 'and agree to the processing of my data as outlined.',
+    privacyError: 'Please accept the privacy policy.',
+    send: 'Send',
+    success: 'Thank you! Your message has been sent.',
+    failure: 'Sorry, your message could not be sent. Please try again or email me directly.',
+  },
+  footer: {
+    legalNotice: 'Legal Notice',
+    email: 'Email',
+  },
+  legal: {
+    title: 'Legal Notice',
+    back: 'Back',
+  },
+};
+
+/** The German texts. ": typeof EN" makes TypeScript complain if a text is missing. */
+export const DE: typeof EN = {
+  header: {
+    about: 'Über mich',
+    skills: 'Skills',
+    projects: 'Projekte',
+    contact: 'Kontakt',
+  },
+  hero: {
+    hello: 'Hallo Welt',
+    intro: 'Ich bin Michelle Reuter',
+    button: 'Kontakt aufnehmen',
+  },
+  about: {
+    eyebrow: 'WER IST MICHELLE?',
+    title: 'Über mich',
+    text: 'Hallo, ich bin Michelle und entwickle Frontends. Ich komme aus Stuttgart. Mir macht es Freude, aus Ideen und Designs übersichtliche, responsive und gut bedienbare Websites zu bauen. Am Programmieren gefällt mir besonders, dass ich bei jeder Herausforderung etwas Neues lerne, während ich nach einer sauberen und effizienten Lösung suche.',
+    collaborate: 'Lassen Sie uns gemeinsam etwas Großartiges entwickeln!',
+    button: 'Sprechen wir',
+    based: 'Wohnort Stuttgart',
+    relocate: 'Offen für einen Umzug',
+    remote: 'Offen für Remote-Arbeit',
+  },
+  skills: {
+    eyebrow: 'MEIN STACK',
+    title: 'Skillset',
+    text: 'Ich entwickle Webanwendungen mit HTML, CSS, JavaScript, TypeScript und Angular. Ich arbeite mit Git, REST-APIs und Scrum und lerne gerne neue Technologien dazu.',
+    interested: 'Außerdem interessiere ich mich für:',
+    peel: 'Zieh mich ab',
+  },
+  projects: {
+    eyebrow: 'MEINE ARBEITEN',
+    title: 'Projekte',
+    text: 'Sehen Sie sich meine Projekte an und probieren Sie sie aus. In meinen Projekten lege ich Wert auf responsive, benutzerfreundliche Oberflächen und sauberen, gut lesbaren Code.',
+    details: 'Projektdetails',
+    featured: 'Top-Projekt',
+    checkDetails: 'Alle Details ansehen',
+  },
+  projectDetail: {
+    back: 'Zurück',
+    next: 'Nächstes Projekt',
+    description: 'Beschreibung',
+    implementation: 'Umsetzung',
+    duration: 'Dauer:',
+    liveTest: 'Live testen',
+  },
+  thoughts: {
+    eyebrow: 'IN IHREN WORTEN:',
+    title: 'Stimmen aus dem Team',
+    profile: 'Profil',
+  },
+  contact: {
+    eyebrow: 'KONTAKT',
+    title: 'Bereit für die Zusammenarbeit?',
+    text: 'Ich suche eine Stelle in der Frontend-Entwicklung. Wenn Sie eine offene Position oder ein Projekt haben, schreiben Sie mir. Gerne bringe ich meine Fähigkeiten und meine Begeisterung in Ihr Team ein.',
+    nameLabel: 'Wie heißen Sie?',
+    namePlaceholder: 'Ihr Name',
+    nameError: 'Hoppla! Ihr Name fehlt noch.',
+    emailLabel: 'Wie lautet Ihre E-Mail?',
+    emailPlaceholder: 'ihre.email@beispiel.de',
+    emailError: 'Hoppla! Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+    messageLabel: 'Wie kann ich helfen?',
+    messagePlaceholder: 'Hallo Michelle, ich interessiere mich für ...',
+    messageError: 'Bitte schreiben Sie mindestens 10 Zeichen.',
+    privacyBefore: 'Ich habe die',
+    privacyLink: 'Datenschutzerklärung',
+    privacyAfter: 'gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
+    privacyError: 'Bitte akzeptieren Sie die Datenschutzerklärung.',
+    send: 'Senden',
+    success: 'Vielen Dank! Ihre Nachricht wurde gesendet.',
+    failure: 'Ihre Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail.',
+  },
+  footer: {
+    legalNotice: 'Impressum',
+    email: 'E-Mail',
+  },
+  legal: {
+    title: 'Rechtliches',
+    back: 'Zurück',
+  },
+};

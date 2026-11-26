@@ -1,18 +1,59 @@
 <section id="projects" class="projects">
     <div class="content-wrapper section-padding">
-        <p class="margin-s">MY CRAFT</p>
-        <h2 class="heading-h2 heading-underline">Projects</h2>
-        <p class="margin-l">Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci laudantium distinctio nisi?
-            Vel in aperiam rerum libero, blanditiis veritatis doloribus temporibus nobis inventore,
-            aliquam, alias sunt velit quis voluptatum magni.
-        </p>
+        <div class="projects-intro">
+            <p class="margin-s">{{ language.texts().projects.eyebrow }}</p>
+            <h2 class="heading-h2 heading-underline">{{ language.texts().projects.title }}</h2>
+            <p class="margin-l">{{ language.texts().projects.text }}</p>
+        </div>
         @for (project of projects; track project.name) {
-            <article class="project-item margin-l flex flex-column">
-                <img class="margin-m" [src]="project.img" [alt]="project.name" width="100%">
-                <h3 class="margin-s">{{ project.name }}</h3>
-                <p class="margin-m">{{ project.description }}</p>
-                <button class="btn btn-black btn-shadow right" [routerLink]="['project-details', project.name]">Project details</button>
-            </article>
+        <article class="project-item margin-l flex flex-column">
+
+            @if (project.featured) {
+            <!-- Featured project only: floating laptop + fixed sticker -->
+            <div class="featured-visual margin-m">
+                <img class="laptop" [src]="project.previewImg" [alt]="project.name">
+
+                <div class="sticker" aria-hidden="true">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <!-- Top: circle path clockwise, text on the outside -->
+                            <path id="ring-top" d="M 50,85 A 35,35 0 0 1 50,15 A 35,35 0 0 1 50,85" />
+                            <!-- Bottom: circle path counterclockwise, so the text stays readable at the bottom -->
+                            <path id="ring-bottom" d="M 50,8 A 42,42 0 0 0 50,92 A 42,42 0 0 0 50,8" />
+                        </defs>
+
+                        <!-- 50% = exactly at the top / bottom, text-anchor="middle" centers the text there -->
+                        <text class="ring-big">
+                            <textPath href="#ring-top" startOffset="50%" text-anchor="middle">{{ language.texts().projects.featured }}
+                            </textPath>
+                        </text>
+                        <text class="ring-small">
+                            <textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">{{ language.texts().projects.checkDetails }}
+                            </textPath>
+                        </text>
+
+                        <!-- Two dots that close the ring at the sides -->
+                        <circle class="ring-dot" cx="87.7" cy="60" r="1.6" />
+                        <circle class="ring-dot" cx="12.3" cy="60" r="1.6" />
+                    </svg>
+                </div>
+
+                <a class="btn btn-white btn-shadow details-btn" [routerLink]="['/project-details', project.name]">{{ language.texts().projects.details }}</a>
+            </div>
+            } @else {
+            <!-- All other projects: the image; on desktop it zooms in on hover and the button appears -->
+            <div class="project-visual margin-m">
+                <img [src]="project.previewImg" [alt]="project.name">
+                <a class="btn btn-white btn-shadow details-btn" [routerLink]="['/project-details', project.name]">{{ language.texts().projects.details }}</a>
+            </div>
+            }
+
+            <h3 class="margin-s">{{ project.name }}</h3>
+            <p class="margin-m">{{ project.description[language.current()] }}</p>
+
+            <!-- Mobile only: button below the text (on desktop it is inside the image) -->
+            <a class="btn btn-black btn-shadow right details-btn-mobile" [routerLink]="['/project-details', project.name]">{{ language.texts().projects.details }}</a>
+        </article>
         }
     </div>
 </section>
